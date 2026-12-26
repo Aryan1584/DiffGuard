@@ -1,0 +1,82 @@
+{
+  "mode": "deterministic",
+  "case_count": 6,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positives": 0,
+    "rules_triggered": 5,
+    "p50_latency_ms": 0.2570999786257744,
+    "p95_latency_ms": 0.3874499670928344
+  },
+  "cases": [
+    {
+      "case_id": "sql-drop-table",
+      "label": "breaking SQL drop",
+      "expected_rule_ids": [
+        "DG-SQL-001"
+      ],
+      "detected_rule_ids": [
+        "DG-SQL-001"
+      ],
+      "latency_ms": 0.30690000858157873,
+      "rules_triggered": 1
+    },
+    {
+      "case_id": "hardcoded-api-key",
+      "label": "hardcoded secret",
+      "expected_rule_ids": [
+        "DG-SEC-001"
+      ],
+      "detected_rule_ids": [
+        "DG-SEC-001"
+      ],
+      "latency_ms": 0.21879997802898288,
+      "rules_triggered": 1
+    },
+    {
+      "case_id": "removed-auth-check",
+      "label": "authentication bypass",
+      "expected_rule_ids": [
+        "DG-AUTH-001"
+      ],
+      "detected_rule_ids": [
+        "DG-AUTH-001"
+      ],
+      "latency_ms": 0.414299953263253,
+      "rules_triggered": 1
+    },
+    {
+      "case_id": "wildcard-cors",
+      "label": "wildcard CORS bypass",
+      "expected_rule_ids": [
+        "DG-AUTH-001"
+      ],
+      "detected_rule_ids": [
+        "DG-AUTH-001"
+      ],
+      "latency_ms": 0.09439996210858226,
+      "rules_triggered": 1
+    },
+    {
+      "case_id": "renamed-public-function",
+      "label": "breaking Python signature change",
+      "expected_rule_ids": [
+        "DG-API-001"
+      ],
+      "detected_rule_ids": [
+        "DG-API-001"
+      ],
+      "latency_ms": 0.2953999792225659,
+      "rules_triggered": 1
+    },
+    {
+      "case_id": "safe-refactor",
+      "label": "safe change",
+      "expected_rule_ids": [],
+      "detected_rule_ids": [],
+      "latency_ms": 0.10820000898092985,
+      "rules_triggered": 0
+    }
+  ]
+}

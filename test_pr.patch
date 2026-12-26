@@ -1,0 +1,21 @@
+diff --git a/db/migrations/004_cleanup.sql b/db/migrations/004_cleanup.sql
+--- a/db/migrations/004_cleanup.sql
++++ b/db/migrations/004_cleanup.sql
+@@ -1,1 +1,1 @@
+-SELECT count(*) FROM legacy_orders;
++DROP TABLE legacy_orders;
+diff --git a/app/config.py b/app/config.py
+--- a/app/config.py
++++ b/app/config.py
+@@ -1,1 +1,3 @@
+-allow_origins = ["https://app.example.com"]
++allow_origins = ["*"]
++allow_anonymous = True
++API_KEY = "REDACTED_DEMO_KEY"
+diff --git a/app/routes/users.py b/app/routes/users.py
+--- a/app/routes/users.py
++++ b/app/routes/users.py
+@@ -1,2 +1,2 @@
+-def get_user(user_id: int, include_profile: bool = False):
++def get_user(user_id: int):
+     return {"id": user_id}

@@ -1,0 +1,1 @@
+"""DiffGuard command-line interface."""

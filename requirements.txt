@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pydantic
+unidiff
+pytest
+httpx
+python-dotenv
+PyJWT[crypto]
